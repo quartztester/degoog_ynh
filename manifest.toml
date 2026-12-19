@@ -84,7 +84,3 @@ ram.runtime = "200M"
 
     [resources.apt]
     packages = "git, curl, unzip"
-
-    [resources.systemd]
-        [resources.systemd.services]
-            [resources.systemd.services.main]
