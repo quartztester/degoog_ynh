@@ -1,0 +1,3 @@
+Degoog est un agrégateur de moteurs de recherche auto-hébergé : il interroge plusieurs moteurs à la fois et affiche les résultats au même endroit. Il met l'accent sur l'extensibilité : moteurs personnalisés, extensions de commandes « bang », extensions de panneaux autour des résultats, thèmes et transports HTTP personnalisés (curl, FlareSolverr...). Il inclut aussi des couches de compatibilité pour réutiliser les moteurs SearXNG et les scrapers 4get.
+
+L'interface web n'a pas de comptes utilisateurs : la page de recherche est publique, et le panneau de réglages est protégé par un mot de passe de réglages choisi à l'installation.
