@@ -57,7 +57,7 @@ ram.runtime = "200M"
 
 [resources]
     [resources.sources.main]
-    url = "https://github.com/degoog-org/degoog/releases/download/1.3.0/degoo_1.3.0_prebuild.tar.gz"
+    url = "https://github.com/degoog-org/degoog/releases/download/1.3.0/degoog_1.3.0_prebuild.tar.gz"
     sha256 = "4d98c9762e170137e30cc9101eb7cd6237b2bd536989776aaa23900152c45e1a"
     autoupdate.strategy = "latest_github_release"
     autoupdate.asset = "prebuild\\.tar\\.gz$"
