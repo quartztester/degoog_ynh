@@ -13,7 +13,8 @@ source /usr/share/yunohost/helpers
 ynh_script_progression "Initializing settings..."
 
 ynh_app_setting_set --key=settings_password --value="$settings_password"
-ynh_app_setting_set --key=base_url --value="https://${domain}${path}"
+base_url="https://${domain}${path}"
+ynh_app_setting_set --key=base_url --value="$base_url"
 
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE

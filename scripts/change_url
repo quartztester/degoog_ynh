@@ -29,7 +29,8 @@ ynh_config_change_url_nginx
 # SPECIFIC MODIFICATIONS
 #=================================================
 
-ynh_app_setting_set --key=base_url --value="https://${domain}${path}"
+base_url="https://${domain}${path}"
+ynh_app_setting_set --key=base_url --value="$base_url"
 degoog_add_env
 
 #=================================================
