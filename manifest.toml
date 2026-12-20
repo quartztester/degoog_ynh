@@ -51,9 +51,10 @@ ram.runtime = "200M"
     [install.settings_password]
     ask.en = "Choose a password for the settings page"
     ask.fr = "Choisissez un mot de passe pour la page de réglages"
-    help.en = "Required: without a settings password, anyone could install extensions, which run code on your server."
-    help.fr = "Obligatoire : sans mot de passe, n'importe qui pourrait installer des extensions, qui exécutent du code sur votre serveur."
+    help.en = "Leave empty to generate one randomly (read it back with 'yunohost app setting <app> settings_password'). Without a settings password, anyone could install extensions, which run code on your server."
+    help.fr = "Laissez vide pour en générer un aléatoirement (relisible avec « yunohost app setting <app> settings_password »). Sans mot de passe, n'importe qui pourrait installer des extensions, qui exécutent du code sur votre serveur."
     type = "password"
+    optional = true
 
 [resources]
     [resources.sources.main]

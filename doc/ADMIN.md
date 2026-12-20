@@ -1,6 +1,6 @@
 ## Settings panel
 
-The app has no user accounts. The search page is public, and the settings panel (default path `settings`, or `admin` in public-instance mode) is protected by the settings password chosen at install time. Without a settings password, anyone reaching the panel could install extensions, which run code on the server.
+The app has no user accounts. The search page is public, and the settings panel (default path `settings`, or `admin` in public-instance mode) is protected by the settings password. It is chosen at install time, or generated randomly when left empty (read it with `sudo yunohost app setting degoog settings_password`). Without a settings password, anyone reaching the panel could install extensions, which run code on the server.
 
 ## Changing the settings password
 

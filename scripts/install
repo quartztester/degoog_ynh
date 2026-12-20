@@ -12,6 +12,9 @@ source /usr/share/yunohost/helpers
 #=================================================
 ynh_script_progression "Initializing settings..."
 
+if [ -z "${settings_password:-}" ]; then
+    settings_password="$(ynh_string_random --length=24)"
+fi
 ynh_app_setting_set --key=settings_password --value="$settings_password"
 base_url="https://${domain}${path}"
 ynh_app_setting_set --key=base_url --value="$base_url"
