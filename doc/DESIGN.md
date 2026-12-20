@@ -10,7 +10,7 @@ Anything not mentioned below is standard YunoHost boilerplate identical in most 
 - **Backup/restore:** install_dir, data_dir, nginx, unit, logrotate, /var/log archived; nothing regenerated on restore except service start wait.
 
 ## Decisions
-- **Source:** `main` = upstream release asset `degoog_<ver>_prebuild.tar.gz` (src + node_modules, no build step; sass compiles styles at boot), autoupdate `latest_github_release` + asset regex ([manifest.toml L60-L64](../manifest.toml#L60-L64)); `bun` = foreign-repo manual pin, per-arch, amd64 on the *baseline* build for old-CPU compat; autoupdate cannot track a cross-repo asset, comment documents it ([manifest.toml L67-L73](../manifest.toml#L67-L73)).
+- **Source:** `main` = upstream release asset `degoog_<ver>_prebuild.tar.gz` (src + node_modules, no build step; sass compiles styles at boot), autoupdate `latest_github_release` + asset regex ([manifest.toml L60-L64](../manifest.toml#L60-L64)); `bun` = deliberate manual pin, per-arch, amd64 on the *baseline* build for old-CPU compat; autoupdate possible but rejected (version must follow the app, not bun's tags) ([manifest.toml L67-L73](../manifest.toml#L67-L73)).
 - **Runtime:** bun v1.4.4 zip extracted to `$install_dir/bin/bun` ([scripts/_common.sh L7-L9](../scripts/_common.sh#L7-L9)); upstream `engines.bun` ties app↔bun versions — bump together.
 - **Services:** single unit; `DEGOOG_DOCKER=1` in .env makes in-app restarts exit-and-let-systemd-restart instead of self-forking ([conf/env L9](../conf/env#L9)).
 - **Storage:** SQLite indexer under `$data_dir` via absolute `DEGOOG_DATA_DIR` ([conf/env L4](../conf/env#L4)); Postgres/Valkey are admin-side extras, not provisioned.
@@ -29,4 +29,4 @@ Anything not mentioned below is standard YunoHost boilerplate identical in most 
 2. **`NO_COLOR=1` + wait pattern `Running on` only.** The banner embeds ANSI codes between "on" and the URL; tighter patterns never match ([scripts/install L56](../scripts/install#L56), [conf/env L11](../conf/env#L11)).
 3. **`--keep=".env bin"` on upgrade full_replace.** Dropping `bin` deletes bun → unit 203/EXEC; dropping `.env` loses the password ([scripts/upgrade L31](../scripts/upgrade#L31)).
 4. **conf/env password token is redaction-bait.** Tool round-trips through `PASSWORD=` lines can mangle `__SETTINGS_PASSWORD__` into a truncated literal that renders *silently* (dots escape the token charset); byte-verify before touching ([conf/env L6](../conf/env#L6)).
-5. **bun pin lives outside autoupdate.** App autoupdate PRs will bump the app under an old bun if upstream changes `engines`; check it on every bump ([manifest.toml L67](../manifest.toml#L67)).
+5. **bun pin is manual on purpose.** Update bots won't touch it; on every app bump check upstream `engines.bun` and move the pin with it ([manifest.toml L66](../manifest.toml#L66)).

@@ -63,8 +63,7 @@ ram.runtime = "200M"
     autoupdate.strategy = "latest_github_release"
     autoupdate.asset = "prebuild\\.tar\\.gz$"
 
-    # Bun runtime, pinned to the version declared in the app's package.json engines
-    # Manual pin: autoupdate cannot track the oven-sh/bun repo from this manifest
+    # Pin bun to upstream engines.bun and bump with the app; no autoupdate, it could drive the manifest version off bun's tags
     [resources.sources.bun]
     amd64.url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64-baseline.zip"
     amd64.sha256 = "e0446eb55995772eb9894bebae9a6be368d985a8b9271ee124486f9946eedd76"
